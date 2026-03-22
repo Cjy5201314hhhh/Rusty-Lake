@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锈湖精神疾病与捕鱼中心 | Rusty Lake Archive</title>
+    <style>
+        /* 引入锈湖官方常用的古典衬线与打字机字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Special+Elite&family=Noto+Serif+SC:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: #d8cbb8;
+            font-family: 'Special Elite', 'Noto Serif SC', monospace;
+            overflow-x: hidden;
+            /* 诡异的背景呼吸动画 */
+            animation: lake-breathing 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes lake-breathing {
+            0% { background-color: #050505; }
+            100% { background-color: #120303; } /* 隐约的暗血色 */
+        }
+
+        /* 屏幕噪点与暗角遮罩 */
+        .vignette {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle, transparent 40%, #000 120%);
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* 背景漂浮的记忆方块 */
+        .cube {
+            position: fixed;
+            width: 30px; height: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: float-up linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .cube.black { background: rgba(0,0,0,0.8); border-color: #333; }
+        .cube.white { background: rgba(255,255,255,0.1); }
+        
+        @keyframes float-up {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3.5em;
+            letter-spacing: 8px;
+            color: #cbbba1;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8), 2px 2px 20px rgba(138, 3, 3, 0.5);
+            animation: text-flicker 4s infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #7a0000;
+            margin-top: 10px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        @keyframes text-flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(138, 3, 3, 0.8); }
+            20%, 24%, 55% { opacity: 0.3; text-shadow: none; }
+        }
+
+        /* 核心：不规则网格排版 (Masonry Grid) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 40px auto 100px;
+            padding: 0 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .item {
+            position: relative;
+            cursor: crosshair;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(30%) contrast(1.2) brightness(0.8) grayscale(10%);
+            box-shadow: 5px 5px 25px rgba(0,0,0,0.9);
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* 图片各自的独特排版与形状 */
+        .item-1 { grid-column: 1 / 8; grid-row: 1 / 4; }
+        .item-1 img { border: 2px solid #3a352e; }
+
+        /* 墓碑/窗户形状 */
+        .item-2 { grid-column: 7 / 13; grid-row: 2 / 6; margin-top: -30px; z-index: 2; }
+        .item-2 img { border-radius: 50% 50% 0 0; border: 4px solid #1a1a1a; }
+
+        /* 倾斜相片形状 */
+        .item-3 { grid-column: 2 / 6; grid-row: 4 / 7; transform: rotate(-4deg); z-index: 3; }
+        .item-3 img { border: 12px solid #eaddca; border-bottom: 40px solid #eaddca; } /* 拍立得效果 */
+
+        .item-4 { grid-column: 6 / 12; grid-row: 6 / 9; margin-top: -40px; transform: rotate(2deg); z-index: 1; }
+        .item-4 img { border: 1px solid #7a0000; }
+
+        .item-5 { grid-column: 3 / 10; grid-row: 8 / 11; margin-top: 20px; z-index: 4; }
+        .item-5 img { clip-path: polygon(2% 0, 100% 2%, 98% 100%, 0 98%); border: 3px solid #222;}
+
+        /* 恐怖悬停交互：Glitch 抖动与出血效果 */
+        .item:hover img {
+            filter: sepia(0%) contrast(1.6) brightness(0.9) hue-rotate(340deg);
+            box-shadow: 0 0 30px 10px rgba(138, 3, 3, 0.6); /* 血色光晕 */
+            animation: glitch-anim 0.2s infinite;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(0) }
+            20% { transform: translate(-3px, 3px) }
+            40% { transform: translate(-3px, -3px) }
+            60% { transform: translate(3px, 3px) }
+            80% { transform: translate(3px, -3px) }
+            100% { transform: translate(0) }
+        }
+
+        /* 隐藏的 Jump-scare 文本 */
+        .scare-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff0000;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #000, -2px -2px 0 #000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            width: 100%;
+            text-align: center;
+        }
+
+        .item:hover .scare-text {
+            opacity: 1;
+            animation: scare-flash 0.1s infinite;
+        }
+
+        @keyframes scare-flash {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-52%, -48%) scale(1.05); }
+            100% { opacity: 1; transform: translate(-48%, -52%) scale(1); }
+        }
+
+        /* 说明文字浮层 */
+        .caption {
+            position: absolute;
+            background: rgba(10, 10, 10, 0.85);
+            padding: 15px 20px;
+            border-left: 3px solid #7a0000;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.9);
+            color: #a89f91;
+            font-size: 0.9em;
+            line-height: 1.5;
+            backdrop-filter: blur(2px);
+            opacity: 0.9;
+        }
+
+        .item-1 .caption { bottom: 20px; right: -30px; max-width: 250px; }
+        .item-2 .caption { bottom: 60px; left: -40px; max-width: 220px; }
+        .item-3 .caption { bottom: -20px; right: -20px; max-width: 200px; background: #eaddca; color: #111; border-left: 3px solid #111; font-weight: bold;}
+        .item-4 .caption { top: 20px; left: -30px; max-width: 280px; }
+        .item-5 .caption { top: -20px; right: 20px; max-width: 300px; }
+
+        .highlight { color: #cc0000; font-weight: bold; }
+
+        /* 底部诡异滚动条 */
+        .marquee-container {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #050505;
+            border-top: 1px solid #330000;
+            padding: 5px 0;
+            z-index: 1000;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .marquee-text {
+            white-space: nowrap;
+            color: #551111;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9em;
+            animation: scroll-left 25s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="vignette"></div>
+
+    <script>
+        // 用简单的JS生成漂浮的背景记忆方块
+        for(let i=0; i<15; i++) {
+            let cube = document.createElement('div');
+            cube.className = 'cube ' + (Math.random() > 0.5 ? 'black' : 'white');
+            cube.style.left = Math.random() * 100 + 'vw';
+            cube.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            cube.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(cube);
+        }
+    </script>
+
+    <header>
+        <h1>RUSTY LAKE</h1>
+        <div class="subtitle">Mental Health and Fishing Program</div>
+    </header>
+
+    <div class="gallery">
+        <div class="item item-1">
+            <img src="c91d4c1886a2a4eda952ec4a27d1f659.jpg" alt="Memory">
+            <div class="scare-text">GIVE IT TO ME</div>
+            <div class="caption">
+                档案 #01<br>
+                锈湖欢迎您。不要让腐败的灵魂找到你。当你注视湖面时，湖面也在注视你。<span class="highlight">Your memory belongs to the lake.</span>
+            </div>
+        </div>
+
+        <div class="item item-2">
+            <img src="214a9e72c321a8ff8659a39b7f8ec39f.jpg" alt="Corrupted Soul">
+            <div class="scare-text">I AM BEHIND YOU</div>
+            <div class="caption">
+                档案 #02<br>
+                Vanderboom 家族的罪孽从未消散。<span class="highlight">Corrupted Soul</span> (腐化的灵魂) 在围栏外徘徊，它渴望长生不老药(Elixir of Life)。<br>The past is never dead, it's not even past.
+            </div>
+        </div>
+
+        <div class="item item-3">
+            <img src="d4bd482deec3c1529becf757700c031e.jpg" alt="Cubes">
+            <div class="scare-text">SAMSARA</div>
+            <div class="caption">
+                白方块是安宁，黑方块是无尽的痛苦与死亡。在轮回中，你将如何平衡？
+            </div>
+        </div>
+
+        <div class="item item-4">
+            <img src="d2aa300035f8808cc175d05f5e9026c3.jpg" alt="Mr. Crow">
+            <div class="scare-text">MR. CROW</div>
+            <div class="caption">
+                档案 #04<br>
+                枯树的背后，Aldous (Mr. Crow) 正在静静记录你的命运。因果缠绕，<span class="highlight">All that you touch, you change.</span>
+            </div>
+        </div>
+
+        <div class="item item-5">
+            <img src="e1925709e4e97e901311c33733176bcc.jpg" alt="Cocktail">
+            <div class="scare-text">WAKE UP LAURA</div>
+            <div class="caption">
+                档案 #05<br>
+                时空交错的悖论。1971年的秋天，Laura的最后一杯鸡尾酒。一切不过是哈维(Harvey)盒子里的幻梦。There will be blood.
+            </div>
+        </div>
+    </div>
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            WARNING: CORRUPTED SOUL DETECTED · THE LAKE IS WAITING FOR YOUR MEMORIES · WAKE UP, DALE · THERE WILL BE BLOOD · THE PAST IS NEVER DEAD · FIND THE BLACK CUBES · MR OWL IS WATCHING · 
+        </div>
+    </div>
+
+</body>
+</html>
